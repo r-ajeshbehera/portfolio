@@ -46,7 +46,7 @@ export default function Home() {
           <div className="hero-visual anim-zoom a2">
             <div className="hv-main">
               <Image src="/media/projects/aashraynet-poster.jpg" alt="Showreel of real projects built by Rajesh Behera" fill priority sizes="(max-width: 900px) 100vw, 46vw" />
-              <AutoVideo src="/media/projects/showreel.mp4" poster="/media/projects/aashraynet-poster.jpg" className="hv-vid" label="Showreel of real projects: AashrayNet, MilanSetu and JanSunwai" />
+              <AutoVideo src="/media/projects/showreel.mp4" poster="/media/projects/aashraynet-poster.jpg" className="hv-vid" rate={0.5} label="Showreel of real projects: AashrayNet, MilanSetu and JanSunwai" />
               <span className="hv-tag"><span className="live-dot" aria-hidden="true" /> Real project showreel</span>
             </div>
             <div className="hv-card hv-c1 float">
