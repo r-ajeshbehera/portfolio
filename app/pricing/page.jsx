@@ -24,7 +24,6 @@ export default function Pricing() {
           <div className="plans plans-light" data-stagger>
             {plans.map((p) => (
               <article key={p.name} className={`plan ${p.featured ? "plan-hot" : ""}`} data-reveal>
-                {p.featured && <span className="plan-flag">Most popular</span>}
                 <h3>{p.name}</h3>
                 <p className="plan-for">{p.for}</p>
                 <p className="plan-price"><b>{p.price}</b> <span>{p.unit}</span></p>

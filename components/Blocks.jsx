@@ -187,7 +187,7 @@ export function Cta({ title = "Ready to grow your business online?", text = "Tel
             <p>{text}</p>
           </div>
           <div className="cta-actions">
-            <Link href="/contact" className="btn btn-primary btn-lg">Get a free quote <Icon name="arrow" size={18} /></Link>
+            <Link href="/contact" className="btn btn-primary btn-lg">Get a Free Quote <Icon name="arrow" size={18} /></Link>
             {site.whatsapp
               ? <a href={`https://wa.me/${site.whatsapp}`} className="btn btn-ghost btn-lg" target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp</a>
               : <a href={`mailto:${site.email}`} className="btn btn-ghost btn-lg"><Icon name="mail" size={18} /> Email me</a>}

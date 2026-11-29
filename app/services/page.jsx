@@ -3,7 +3,7 @@ import Image from "next/image";
 import Icon from "../../components/Icon";
 import ProjectQuiz from "../../components/ProjectQuiz";
 import { PageHero, SectionHead, ServiceCard, Cta, CheckList } from "../../components/Blocks";
-import { services, reasons } from "../../data/site";
+import { services, reasons, divisions, statusLabel } from "../../data/site";
 
 export const metadata = {
   title: "Services — Website Design, SEO & Automation",
@@ -16,12 +16,27 @@ export default function Services() {
   return (
     <>
       <PageHero crumbs={[{ name: "Services", href: "/services" }]} eyebrow="Services" title="Digital services that help small businesses grow" text="Start with the problem you want solved. I'll recommend the simplest solution that works — and quote it clearly before any work starts." image="/images/stock/collab.jpg">
-        <div className="phero-actions"><Link href="/contact" className="btn btn-primary btn-lg">Get a free quote <Icon name="arrow" size={18} /></Link></div>
+        <div className="phero-actions"><Link href="/contact" className="btn btn-primary btn-lg">Get a Free Quote <Icon name="arrow" size={18} /></Link></div>
       </PageHero>
 
       <section className="sec">
         <div className="container">
           <div className="grid-3" data-stagger>{services.map((s) => <div key={s.slug} data-reveal><ServiceCard s={s} /></div>)}</div>
+        </div>
+      </section>
+
+      <section className="sec sec-mist" id="divisions">
+        <div className="container">
+          <SectionHead eyebrow="RBDS divisions" title="What we offer today — and what's next" text="Clear labels, no surprises: Available means we take paid projects now, Pilot means limited early projects, and Coming soon is not offered yet." />
+          <ul className="div-grid" data-stagger>
+            {divisions.map((d) => (
+              <li key={d.name} className={`div-card is-${d.status}`} data-reveal>
+                <div className="div-top"><span className="div-ic"><Icon name={d.icon} size={18} /></span><span className={`status status-${d.status}`}>{statusLabel[d.status]}</span></div>
+                <h3>{d.href ? <Link href={d.href}>{d.name}</Link> : d.name}</h3>
+                <p>{d.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

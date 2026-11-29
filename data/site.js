@@ -13,22 +13,29 @@
 export const SHOW_SAMPLES = process.env.NEXT_PUBLIC_SHOW_SAMPLES === "1";
 
 export const site = {
-  brand: "Rajesh Behera Digital Studio",
-  short: "RB Digital Studio",
+  brand: "RB Digital Studio",
+  short: "RBDS",
+  legacyBrand: "Rajesh Behera Digital Studio",
   founder: "Rajesh Behera",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://rajeshbehera.vercel.app",
-  tagline: "Websites, SEO and automation for growing businesses.",
+  tagline: "Technology. Creativity. Innovation.",
+  marketingLine: "Building Your Digital Future.",
+  positioning: "A founder-led digital studio combining technology, creativity and practical business solutions.",
   description:
-    "Rajesh Behera Digital Studio designs fast, SEO-friendly business websites, workflow automation and Google Sheets dashboards for startups and small businesses in Bhubaneswar, Odisha and across India.",
+    "RB Digital Studio is a founder-led digital services studio in Bhubaneswar, Odisha, offering website development, SEO, practical automation and business-focused technology solutions.",
+  mission: "To help businesses and individuals grow through accessible, reliable and innovative digital solutions that combine technology, creativity and intelligent automation.",
+  vision: "To build a trusted multidisciplinary digital company delivering impactful technology solutions, creative experiences and innovative digital products.",
+  values: ["Integrity", "Innovation", "Quality", "Creativity", "Customer focus", "Accountability", "Continuous learning"],
   city: "Bhubaneswar",
   region: "Odisha",
   country: "India",
   location: "Bhubaneswar, Odisha, India",
   email: "rajeshbehera.works@gmail.com",
-  phone: "", // DUMMY — add e.g. "+91 90000 00000" to show it
-  whatsapp: "", // DUMMY — country code + number, no "+", e.g. "919000000000"
-  hours: "Mon – Sat, 10:00 AM – 7:00 PM IST", // DUMMY
+  phone: "", // add e.g. "+91 90000 00000" to show it
+  whatsapp: "", // country code + number, no "+", e.g. "919000000000"
+  hours: "Mon – Sat, 10:00 AM – 7:00 PM IST", // DUMMY — confirm
   responseTime: "within one working day", // DUMMY — keep only if you can promise it
+  // Founder's PERSONAL profiles (kept separate from the studio's official profiles below).
   social: {
     linkedin: "https://www.linkedin.com/in/r-ajeshbehera",
     github: "https://github.com/r-ajeshbehera",
@@ -36,6 +43,21 @@ export const site = {
   },
   languages: ["English", "Hindi", "Odia"],
 };
+
+// Official RB Digital Studio profiles.
+// A link is shown on the website ONLY when `verified: true` AND `url` is set.
+// Set them after you have created/claimed each profile and checked the URL works.
+export const studioSocial = [
+  { platform: "Instagram", icon: "instagram", username: "@rb_digitalstudio", url: "", verified: false },
+  { platform: "LinkedIn", icon: "linkedin", username: "rb-digital-studio", url: "", verified: false },
+  { platform: "YouTube", icon: "youtube", username: "@rb_digitalstudio", url: "", verified: false },
+  { platform: "Facebook", icon: "facebook", username: "@rbdsstudio", url: "", verified: false },
+  { platform: "X", icon: "x", username: "@rbdsstudio", url: "", verified: false },
+  { platform: "Threads", icon: "threads", username: "@rb_digitalstudio", url: "", verified: false },
+  { platform: "GitHub", icon: "github", username: "rb-digital-studio", url: "", verified: false },
+  { platform: "Pinterest", icon: "pinterest", username: "@rb_digitalstudio", url: "", verified: false },
+];
+export const liveStudioSocial = studioSocial.filter((s) => s.verified && s.url);
 
 export const nav = [
   { href: "/services", label: "Services" },
@@ -210,6 +232,20 @@ export const services = [
     title: "Digital Design",
     short: "Social media graphics, presentations and simple brand kits that look consistent everywhere.",
   },
+];
+
+// RBDS service divisions — status must stay truthful.
+// "available": taking paid work now · "pilot": limited early projects · "coming": not offered yet (no price, no CTA)
+export const divisions = [
+  { name: "Web Development", icon: "globe", status: "available", text: "Business websites, landing pages and web apps built for speed and enquiries.", href: "/services/website-development" },
+  { name: "SEO & Local Search", icon: "search", status: "available", text: "On-page SEO, Google Business Profile and local search visibility.", href: "/services/seo-local-search" },
+  { name: "Website Care", icon: "shield", status: "available", text: "Monthly updates, backups, uptime checks and small changes.", href: "/services/website-care" },
+  { name: "Business Automation", icon: "flow", status: "pilot", text: "Enquiry forms, auto-replies and simple workflows that save manual work.", href: "/services/business-automation" },
+  { name: "Sheets & Dashboards", icon: "sheet", status: "pilot", text: "Google Sheets trackers and dashboards for money, stock and leads.", href: "/services/sheets-dashboards" },
+  { name: "Digital Design", icon: "sparkle", status: "coming", text: "Brand graphics, social creatives and marketing design." },
+  { name: "Social Media & Content", icon: "sparkle", status: "coming", text: "Content planning and social media support." },
+  { name: "Mobile Apps", icon: "sparkle", status: "coming", text: "Simple Android apps for small-business needs." },
+  { name: "AI Solutions", icon: "sparkle", status: "coming", text: "Practical AI assistants and tools for everyday business tasks." },
 ];
 
 export const statusLabel = { available: "Available", pilot: "Pilot", coming: "Coming soon" };

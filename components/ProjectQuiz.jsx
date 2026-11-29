@@ -57,7 +57,7 @@ export default function ProjectQuiz() {
           <p>{best.short}</p>
           {second && <p className="muted">Then consider: <Link href={`/services/${second.slug}`}>{second.title}</Link></p>}
           <div className="phero-actions" style={{ marginTop: 18 }}>
-            <Link href={`/contact?service=${best.slug}`} className="btn btn-primary">Get a free quote <Icon name="arrow" size={16} /></Link>
+            <Link href={`/contact?service=${best.slug}`} className="btn btn-primary">Get a Free Quote <Icon name="arrow" size={16} /></Link>
             <Link href={`/services/${best.slug}`} className="btn btn-ghost">Learn more</Link>
           </div>
           <button type="button" className="quiz-back" onClick={() => { setStep(0); setScore({}); }}>Take the quiz again</button>

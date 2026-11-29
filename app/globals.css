@@ -981,3 +981,103 @@ a.svc:hover .spot { opacity: 1; }
 @media (max-width: 960px) { .hero-visual { padding: 28px 0 28px 0; } .hv-c2 { right: 0; } }
 @media (max-width: 560px) { .hero-visual { padding: 20px 0; } .hv-c1 { top: -4px; left: 8px; } .hv-founder { bottom: -6px; left: 8px; } }
 .hv-c2 { display: none; }
+
+/* =====================================================================
+   RBDS BRAND LAYER (RB Digital Studio) — design tokens
+   Keeps the existing light theme; aligns blue with the official logo.
+   Brand kit: Midnight Navy #0B1120 · Electric Blue #2563EB · Sky Cyan #38BDF8
+              Soft White #F8FAFC · Slate Grey #475569 · Pure White #FFFFFF
+   ===================================================================== */
+:root {
+  /* brand references */
+  --rbds-navy: #0B1120;
+  --rbds-blue: #2563EB;
+  --rbds-blue-2: #1D4ED8;
+  --rbds-cyan: #38BDF8;
+  --rbds-soft: #F8FAFC;
+  --rbds-slate: #475569;
+  /* semantic (existing names kept so every component keeps working) */
+  --brand: var(--rbds-blue);
+  --brand-2: var(--rbds-blue-2);
+  --brand-soft: #EEF4FF;
+  --head: #0F1A33;
+  --ink: #0F1A33;
+  /* surfaces */
+  --bg: #FCFCFD;
+  --surface: #FFFFFF;
+  --surface-2: var(--mist);
+  /* spacing scale */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  /* motion */
+  --dur-fast: .2s; --dur: .35s; --dur-slow: .6s;
+  /* breakpoints (reference — use in media queries): 640 / 760 / 960 / 1220 */
+}
+::selection { background: var(--rbds-blue); }
+.eyebrow-dot { box-shadow: 0 0 0 4px rgba(37, 99, 235, .14); }
+.btn-primary { box-shadow: 0 6px 16px -10px rgba(37, 99, 235, .7); }
+.btn-primary:hover { box-shadow: 0 10px 22px -12px rgba(37, 99, 235, .8); }
+
+/* logo lockup */
+.logo { gap: 12px; }
+.logo-wm { width: auto; height: 26px; }
+.logo-name { font: 700 .98rem/1 var(--f-head); color: var(--head); letter-spacing: -.01em; padding-left: 12px; border-left: 1.5px solid var(--line-2); white-space: nowrap; }
+.logo-light .logo-name { color: #fff; border-left-color: rgba(255,255,255,.25); }
+.hdr.is-scrolled .logo-wm { height: 23px; }
+.logo-wm { transition: height var(--dur) var(--ease); }
+@media (max-width: 380px) { .logo-name { display: none; } }
+
+/* footer brand */
+.ftr-logo { display: inline-block; margin-bottom: 14px; }
+.ftr-logo img { width: 210px; height: auto; }
+.ftr-founder { font-size: .9rem; color: var(--muted); margin-top: 14px; }
+.ftr-founder a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.ftr-big { font-size: clamp(2.2rem, 7vw, 6.5rem); }
+
+/* pricing: no unsupported "most popular" claims */
+.plan-flag { display: none; }
+
+/* respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .marquee-track { animation: none !important; }
+}
+.hero-brandline { margin-top: 10px; font: 700 .82rem/1.2 var(--f-head); letter-spacing: .14em; text-transform: uppercase; color: var(--rbds-blue); }
+
+/* RBDS divisions */
+.div-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.div-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.div-card h3 { font-size: 1.05rem; margin: 6px 0 0; }
+.div-card h3 a { color: inherit; text-decoration: none; }
+.div-card h3 a:hover { color: var(--rbds-blue); }
+.div-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+.div-card.is-coming { background: var(--rbds-soft); border-style: dashed; }
+.div-card.is-coming h3 { color: var(--rbds-slate); }
+.div-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.div-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-soft); color: var(--rbds-blue); }
+.status { font: 700 .72rem/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
+.status-available { background: #E7F7EE; color: #166534; }
+.status-pilot { background: #FEF3E2; color: #9A4A05; }
+.status-coming { background: #EEF1F5; color: var(--rbds-slate); }
+
+/* about: mission / vision */
+.mv-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.mv { padding: 28px; }
+.mv .lead { margin: 6px 0 0; }
+
+/* contact: consent */
+.field-check .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: .93rem; line-height: 1.5; cursor: pointer; }
+.field-check input[type="checkbox"] { width: 20px; height: 20px; min-width: 20px; margin-top: 2px; accent-color: var(--rbds-blue); }
+
+/* small-screen overflow fixes (320px) */
+@media (max-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+.form select, .form input, .form textarea { min-width: 0; max-width: 100%; }
+@media (max-width: 380px) {
+  .dash-top { flex-wrap: wrap; }
+  .dash-months { flex-wrap: wrap; max-width: 100%; }
+  .dash-months button { padding: 7px 11px; }
+  .dash-kpis, .dash-charts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 0; }
+  .dash-charts { grid-template-columns: minmax(0, 1fr); }
+  .dash-card { min-width: 0; }
+}
+.contact-grid > * { min-width: 0; }
+.clist a, .clist b { overflow-wrap: anywhere; }

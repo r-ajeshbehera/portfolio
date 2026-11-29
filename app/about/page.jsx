@@ -7,7 +7,7 @@ import Counter from "../../components/Counter";
 
 export const metadata = {
   title: "About — Founder-led Digital Studio in Bhubaneswar",
-  description: "Meet Rajesh Behera, founder of Rajesh Behera Digital Studio — a developer in Bhubaneswar building websites, SEO and automation for small businesses.",
+  description: "Meet Rajesh Behera, founder of RB Digital Studio (RBDS) — a developer in Bhubaneswar building websites, SEO and automation for small businesses.",
   alternates: { canonical: "/about" },
 };
 
@@ -58,6 +58,13 @@ export default function About() {
         <div className="container split split-top">
           <div data-reveal><p className="eyebrow"><span className="eyebrow-dot" />Mission</p><h2>Make useful technology accessible to small businesses</h2><p className="lead">Many small businesses lose customers simply because they're hard to find online or slow to reply. My mission is to fix that with tools that are affordable, simple and actually used.</p></div>
           <div data-reveal><p className="eyebrow"><span className="eyebrow-dot" />Vision</p><h2>A trusted technology partner for growing businesses</h2><p className="lead">To grow into a studio businesses rely on for honest advice and dependable work — starting in Odisha and serving clients wherever they are.</p></div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="container mv-grid">
+          <div className="card mv" data-reveal><p className="eyebrow"><span className="eyebrow-dot" />Mission</p><p className="lead">{site.mission}</p></div>
+          <div className="card mv" data-reveal><p className="eyebrow"><span className="eyebrow-dot" />Vision</p><p className="lead">{site.vision}</p></div>
         </div>
       </section>
 

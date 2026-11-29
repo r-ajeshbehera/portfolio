@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Icon from "./Icon";
 import BackToTop from "./BackToTop";
-import { site, services } from "../data/site";
+import Image from "next/image";
+import { site, services, liveStudioSocial } from "../data/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -9,14 +10,19 @@ export default function Footer() {
     <footer className="ftr">
       <div className="container ftr-top">
         <div className="ftr-brand">
-          <Link href="/" className="logo logo-light"><span className="logo-mark">RB</span><span className="logo-text">Rajesh Behera<small>Digital Studio</small></span></Link>
-          <p>{site.tagline} Based in {site.location}, working with businesses across India.</p>
+          <Link href="/" className="ftr-logo" aria-label={`${site.brand} — home`}><Image src="/brand/rbds-logo-full-dark.png" alt={`${site.brand} — ${site.tagline}`} width={636} height={374} sizes="220px" /></Link>
+          <p>{site.positioning} Founded by {site.founder} in {site.location}, working with businesses across India.</p>
           <p className="ftr-areas">Serving Bhubaneswar, Cuttack, Puri, Odisha and clients across India — online.</p>
-          <div className="ftr-social">
-            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
-            <a href={site.social.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" size={18} /></a>
-            <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Icon name="youtube" size={18} /></a>
-          </div>
+          {liveStudioSocial.length > 0 && (
+            <div className="ftr-social" aria-label={`${site.brand} on social media`}>
+              {liveStudioSocial.map((s) => <a key={s.platform} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${site.brand} on ${s.platform}`}><Icon name={s.icon} size={18} /></a>)}
+            </div>
+          )}
+          <p className="ftr-founder">Founder profiles:{" "}
+            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>{" · "}
+            <a href={site.social.github} target="_blank" rel="noopener noreferrer">GitHub</a>{" · "}
+            <a href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+          </p>
         </div>
         <div>
           <h2>Services</h2>
@@ -46,9 +52,9 @@ export default function Footer() {
           <Link href="/contact" className="btn btn-primary btn-sm">Start a project <Icon name="arrow" size={16} /></Link>
         </div>
       </div>
-      <div className="container ftr-big" aria-hidden="true">Let's build.</div>
+      <div className="container ftr-big" aria-hidden="true">{site.marketingLine}</div>
       <div className="container ftr-bottom">
-        <span>© {year} {site.brand}. All rights reserved.</span>
+        <span>© {year} {site.brand} ({site.short}). All rights reserved.</span>
         <span className="ftr-legal">
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

@@ -27,14 +27,14 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-kicker anim-up"><span className="live-dot" aria-hidden="true" /> Now taking new projects · Bhubaneswar, Odisha</p>
             <h1 className="words">
-              {"Websites that bring you".split(" ").map((w, i) => <span key={i}><span className="w"><span style={{ "--i": i }}>{w}</span></span>{" "}</span>)}
-              <span className="w"><span className="hl" style={{ "--i": 4 }}>more customers,</span></span>{" "}
-              {"not just visitors.".split(" ").map((w, i) => <span key={i}>{i > 0 && " "}<span className="w"><span style={{ "--i": 5 + i }}>{w}</span></span></span>)}
+              {"Digital solutions built for".split(" ").map((w, i) => <span key={i}><span className="w"><span style={{ "--i": i }}>{w}</span></span>{" "}</span>)}
+              <span className="w"><span className="hl" style={{ "--i": 4 }}>growing businesses.</span></span>
             </h1>
-            <p className="lead anim-up a2">I design fast, SEO-friendly websites and simple automations for startups and small businesses — so you get found on Google, win more enquiries and spend less time on manual work.</p>
+            <p className="lead anim-up a2">RB Digital Studio helps startups, small businesses and creators build a strong online presence with modern websites, SEO and smart automation — so you get found on Google, win more enquiries and spend less time on manual work.</p>
+            <p className="hero-brandline anim-up a2">Technology. Creativity. Innovation.</p>
             <div className="hero-ctas anim-up a3">
-              <Link href="/contact" className="btn btn-primary btn-lg">Get a free quote <Icon name="arrow" size={18} /></Link>
-              <Link href="/work" className="btn btn-ghost btn-lg">See my work</Link>
+              <Link href="/contact" className="btn btn-primary btn-lg">Get a Free Quote <Icon name="arrow" size={18} /></Link>
+              <Link href="/work" className="btn btn-ghost btn-lg">Explore Our Work</Link>
             </div>
             <ul className="hero-trust anim-up a4">
               <li><Icon name="check" size={16} stroke={2.4} /> Free consultation</li>
@@ -186,7 +186,6 @@ export default function Home() {
           <div className="plans plans-light" data-stagger>
             {plans.map((p) => (
               <article key={p.name} className={`plan ${p.featured ? "plan-hot" : ""}`} data-reveal>
-                {p.featured && <span className="plan-flag">Most popular</span>}
                 <h3>{p.name}</h3>
                 <p className="plan-for">{p.for}</p>
                 <p className="plan-price"><b>{p.price}</b> <span>{p.unit}</span></p>

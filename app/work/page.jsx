@@ -5,7 +5,7 @@ import { projects, demos } from "../../data/site";
 
 export const metadata = {
   title: "Work & Case Studies",
-  description: "Websites, web applications and automation projects by Rajesh Behera Digital Studio — every project honestly labelled as personal, team or demo work.",
+  description: "Websites, web applications and automation projects by RB Digital Studio — every project honestly labelled as personal, team or demo work.",
   alternates: { canonical: "/work" },
 };
 
