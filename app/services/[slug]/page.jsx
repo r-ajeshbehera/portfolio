@@ -35,7 +35,7 @@ export default async function ServicePage({ params }) {
       <JsonLd data={ld} />
       <PageHero crumbs={[{ name: "Services", href: "/services" }, { name: s.title, href: `/services/${s.slug}` }]} eyebrow={s.status === "pilot" ? "Service · Pilot" : "Service"} title={s.title} text={s.intro} image={s.image}>
         <div className="phero-meta"><span><Icon name="calendar" size={16} /> {s.timeline}</span><span><Icon name="file" size={16} /> From {s.from}</span><span><Icon name="check" size={16} /> Written quote first</span></div>
-        <div className="phero-actions"><Link href={`/contact?service=${s.slug}`} className="btn btn-primary btn-lg">Get a free quote <Icon name="arrow" size={18} /></Link></div>
+        <div className="phero-actions"><Link href={`/contact?service=${s.slug}`} className="btn btn-primary btn-lg">Get a Free Quote <Icon name="arrow" size={18} /></Link></div>
       </PageHero>
 
       <section className="sec">

@@ -2,7 +2,7 @@ import Accordion from "../../components/Accordion";
 import { PageHero, Cta, JsonLd } from "../../components/Blocks";
 import { faqs } from "../../data/site";
 
-export const metadata = { title: "FAQ — Website, SEO & Automation Questions", description: "Answers to common questions about website cost, timelines, SEO, maintenance and working with Rajesh Behera Digital Studio.", alternates: { canonical: "/faq" } };
+export const metadata = { title: "FAQ — Website, SEO & Automation Questions", description: "Answers to common questions about website cost, timelines, SEO, maintenance and working with RB Digital Studio.", alternates: { canonical: "/faq" } };
 
 export default function Faq() {
   const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };

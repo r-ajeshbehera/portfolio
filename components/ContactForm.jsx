@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { services, site, budgets as budgetOptions } from "../data/site";
 import Icon from "./Icon";
 
-const empty = { name: "", email: "", phone: "", org: "", service: "", budget: "", details: "", company: "" };
+const empty = { name: "", email: "", phone: "", org: "", service: "", budget: "", timeline: "", website: "", details: "", consent: false, company: "" };
 
 function validate(v) {
   const e = {};
@@ -13,6 +13,8 @@ function validate(v) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = "Please enter a valid email, like name@business.com.";
   if (!v.service) e.service = "Please choose the service you need.";
   if (v.details.trim().length < 20) e.details = "Please describe your project in at least 20 characters.";
+  if (v.website.trim() && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(v.website.trim())) e.website = "Please enter a valid website address, like example.com.";
+  if (!v.consent) e.consent = "Please confirm you have read the Privacy Policy.";
   return e;
 }
 
@@ -39,8 +41,8 @@ export default function ContactForm() {
   }, []);
 
   const change = (e) => {
-    const { name, value } = e.target;
-    setValues((v) => ({ ...v, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setValues((v) => ({ ...v, [name]: type === "checkbox" ? checked : value }));
     if (errors[name]) setErrors((x) => ({ ...x, [name]: undefined }));
   };
 
@@ -51,7 +53,7 @@ export default function ContactForm() {
     const first = Object.keys(found)[0];
     if (first) { form.current.elements[first].focus(); return; }
     setState("sending");
-    const extra = [values.phone && `Phone/WhatsApp: ${values.phone}`, values.org && `Company: ${values.org}`, values.budget && `Budget: ${values.budget}`].filter(Boolean).join("\n");
+    const extra = [values.phone && `Phone/WhatsApp: ${values.phone}`, values.org && `Company: ${values.org}`, values.budget && `Budget: ${values.budget}`, values.timeline && `Timeline: ${values.timeline}`, values.website && `Current website: ${values.website}`].filter(Boolean).join("\n");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -104,12 +106,26 @@ export default function ContactForm() {
         </select>
       </div>
       </div>
+      <div className="form-row">
+      <div className="field">
+        <label htmlFor="timeline">Timeline <span className="opt">(optional)</span></label>
+        <select {...field("timeline")}>
+          <option value="">Flexible</option>
+          {["As soon as possible", "Within 2 weeks", "Within a month", "1–3 months", "Just exploring"].map((t) => <option key={t}>{t}</option>)}
+        </select>
+      </div>
+      <div className="field"><label htmlFor="website">Current website <span className="opt">(optional)</span></label><input {...field("website")} type="url" inputMode="url" autoComplete="url" placeholder="example.com" />{err("website")}</div>
+      </div>
       <div className="field"><label htmlFor="details">Project description <span aria-hidden="true">*</span></label><textarea {...field("details")} rows={5} placeholder="What does your business do, and what would you like to improve?" required />{err("details")}</div>
+      <div className="field field-check">
+        <label className="check"><input type="checkbox" id="consent" name="consent" checked={values.consent} onChange={change} aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? "consent-error" : undefined} /> <span>I agree that RB Digital Studio may use these details to reply to my enquiry, as described in the <a href="/privacy">Privacy Policy</a>. <span aria-hidden="true">*</span></span></label>
+        {err("consent")}
+      </div>
       <div className="hp" aria-hidden="true"><label htmlFor="company">Leave empty</label><input id="company" name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={change} /></div>
       <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : <>Send enquiry <Icon name="arrow" size={18} /></>}</button>
       <div role="status" aria-live="polite" className="form-status">
         {state === "failed" && (
-          <p className="form-fallback">Sorry, the form couldn't send right now — your details are safe. <a href={`mailto:${site.email}?subject=${encodeURIComponent("Project enquiry: " + (values.service || "Website"))}&body=${encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\nCompany: ${values.org}\nBudget: ${values.budget}\n\n${values.details}`)}`}>Click here to send it by email instead</a>.</p>
+          <p className="form-fallback">Sorry, the form couldn't send right now — your details are safe. <a href={`mailto:${site.email}?subject=${encodeURIComponent("Project enquiry: " + (values.service || "Website"))}&body=${encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\nCompany: ${values.org}\nBudget: ${values.budget}\nTimeline: ${values.timeline}\nWebsite: ${values.website}\n\n${values.details}`)}`}>Click here to send it by email instead</a>.</p>
         )}
       </div>
       <p className="form-note">Your details are used only to reply to your enquiry. See the <a href="/privacy">Privacy Policy</a>.</p>
