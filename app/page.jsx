@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <header className="nav">
         <div className="container nav-row">
-          <a className="wordmark" href="#top">Rajesh Behera</a>
+          <a className="wordmark" href="#main">Rajesh Behera</a>
           <nav aria-label="Main" className="nav-links">
             <a href="#work">Work</a>
             <a href="#skills">Skills</a>
@@ -25,7 +25,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main id="top">
+      <main id="main">
         <section className="hero">
           <div className="container">
             <h1 className="hero-head">I build Java backends that hold.</h1>

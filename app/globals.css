@@ -130,3 +130,7 @@ section:not(.hero) { padding-block: var(--section-gap-s); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 .footer a { color: var(--color-ink-2); }
 .tray-key:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Skip link: hidden until focused by keyboard. */
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: 0.75rem 1rem; background: var(--color-focus); color: #fff; border-radius: 6px; }
+.skip-link:focus { top: 1rem; }
