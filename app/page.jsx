@@ -134,7 +134,7 @@ export default function Home() {
           <p className="footer-mark">Rajesh Behera</p>
           <div className="footer-row">
             <p className="muted small">I also run <a href={me.studio}>RB Digital Studio</a>, building websites for local businesses.</p>
-            <p className="muted small">© 2026 Rajesh Behera</p>
+            <p className="muted small">© 2026 Rajesh Behera · <a href="/privacy">Privacy</a></p>
           </div>
         </div>
       </footer>

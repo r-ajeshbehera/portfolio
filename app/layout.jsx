@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Familjen_Grotesk, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { me } from "../data/profile";
 
 // Search engine ownership tags. Set these in the hosting dashboard (Environment variables), then redeploy:
@@ -8,6 +9,11 @@ const verification = {
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
   ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
 };
+
+// Fonts are downloaded at build time and served from this site, so visitors' browsers never contact Google.
+const display = Familjen_Grotesk({ subsets: ["latin"], weight: ["500", "600"], display: "swap", variable: "--nf-display" });
+const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--nf-body" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--nf-mono" });
 
 const isPreview = process.env.VERCEL_ENV === "preview";
 
@@ -45,11 +51,8 @@ const ld = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       </head>
       <body><a className="skip-link" href="#main">Skip to content</a>{children}</body>
