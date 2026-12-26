@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <header className="nav">
         <div className="container nav-row">
           <a className="wordmark" href="/">Rajesh Behera</a>

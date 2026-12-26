@@ -31,3 +31,12 @@ Nothing private is on this site; robots.txt is not access control.
 1. Resume PDF says "hands-on experience building REST APIs with Spring Boot"; the site says "Learning now". Align the resume.
 2. Add the site to Google Search Console and Bing Webmaster Tools (needs your Google/Microsoft login), then submit `/sitemap.xml`.
 3. Optional: add the portfolio URL to your LinkedIn and GitHub profiles so the identity links both ways.
+
+## Launch and security pass (26 Dec 2026, evening)
+- Preview deployments now send `Disallow: /` and `noindex` (production unchanged). Tested both ways.
+- Optional Search Console / Bing ownership tags via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
+- IndexNow: key file in `public/`, `node scripts/indexnow.mjs` after changes (Bing and partners; not Google).
+- Content-Security-Policy added (production only), plus Cross-Origin-Opener-Policy. No violations on any page in Chrome, Firefox or WebKit.
+- JSON-LD output escapes `<`.
+- `.github/dependabot.yml` (weekly npm + Actions), `SECURITY.md`, stricter `.gitignore`.
+- Gitleaks on full history: no leaks. Semgrep: no open findings.

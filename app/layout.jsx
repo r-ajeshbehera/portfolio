@@ -1,7 +1,19 @@
 import "./globals.css";
 import { me } from "../data/profile";
 
+// Search engine ownership tags. Set these in the hosting dashboard (Environment variables), then redeploy:
+// NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION = the content="..." value from Google Search Console (HTML tag method)
+// NEXT_PUBLIC_BING_SITE_VERIFICATION   = the content="..." value from Bing Webmaster Tools (meta tag method)
+const verification = {
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+  ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+};
+
+const isPreview = process.env.VERCEL_ENV === "preview";
+
 export const metadata = {
+  ...(isPreview ? { robots: { index: false, follow: false } } : {}),
+  ...(Object.keys(verification).length ? { verification } : {}),
   metadataBase: new URL(me.url),
   title: { default: "Rajesh Behera | MCA Student and Java Backend Developer", template: "%s | Rajesh Behera" },
   description: "Rajesh Behera, MCA student in Bhubaneswar building backends in Core Java, JDBC and MySQL. Open to entry-level software engineer roles from June 2027.",
@@ -38,7 +50,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       </head>
       <body><a className="skip-link" href="#main">Skip to content</a>{children}</body>
     </html>
