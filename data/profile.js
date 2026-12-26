@@ -6,7 +6,7 @@ export const me = {
   email: "rajeshbehera.works@gmail.com",
   linkedin: "https://www.linkedin.com/in/r-ajeshbehera",
   github: "https://github.com/r-ajeshbehera",
-  studio: "https://rbdsstudio.vercel.app",
+  studio: "https://rbdsstudio.netlify.app",
   resume: "/Rajesh_Behera_Resume.pdf",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://rajeshbehera.vercel.app",
   city: "Bhubaneswar, Odisha",
@@ -28,9 +28,9 @@ export const students = [
 ];
 
 export const featured = [
-  { title: "JanSunwai", text: "Civic complaints in English, Hindi and Odia.", stack: "Java 21, Spring Boot, PostgreSQL", status: "Solo project · 100 tests passing · not deployed", img: "/images/projects/jansunwai_01-home.jpg", alt: "JanSunwai home page", href: "https://github.com/r-ajeshbehera/jansunwai" },
-  { title: "AashrayNet", text: "Cyclone shelter and relief tracking for Odisha.", stack: "Java 21, Spring Boot, MySQL", status: "Solo project · 68 tests passing · not deployed", img: "/images/projects/aashraynet_04-district-dashboard.jpg", alt: "AashrayNet district dashboard", href: "https://github.com/r-ajeshbehera/aashraynet" },
-  { title: "MilanSetu", text: "QR wristbands that reunite families at festivals.", stack: "Java 21, Spring Boot, MySQL", status: "Solo project · 68 tests passing · not deployed", img: "/images/projects/milansetu_03-family-members-qr.jpg", alt: "MilanSetu family members with QR codes", href: "https://github.com/r-ajeshbehera/milansetu" },
+  { title: "JanSunwai", text: "Civic complaints in English, Hindi and Odia.", stack: "Java 21, Spring Boot, PostgreSQL", status: "Solo project · 100 tests passing · not deployed", img: "/images/projects/jansunwai_01-home.jpg", alt: "JanSunwai home page", href: "/projects/jansunwai" },
+  { title: "AashrayNet", text: "Cyclone shelter and relief tracking for Odisha.", stack: "Java 21, Spring Boot, MySQL", status: "Solo project · 68 tests passing · not deployed", img: "/images/projects/aashraynet_04-district-dashboard.jpg", alt: "AashrayNet district dashboard", href: "/projects/aashraynet" },
+  { title: "MilanSetu", text: "QR wristbands that reunite families at festivals.", stack: "Java 21, Spring Boot, MySQL", status: "Solo project · 68 tests passing · not deployed", img: "/images/projects/milansetu_03-family-members-qr.jpg", alt: "MilanSetu family members with QR codes", href: "/projects/milansetu" },
 ];
 
 export const more = [

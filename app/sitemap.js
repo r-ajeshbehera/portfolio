@@ -1,2 +1,8 @@
 import { me } from "../data/profile";
-export default function sitemap() { return [{ url: me.url, lastModified: new Date(), priority: 1 }]; }
+import { projects } from "../data/projects";
+export default function sitemap() {
+  return [
+    { url: me.url, lastModified: new Date("2026-12-26"), priority: 1 },
+    ...projects.map((p) => ({ url: `${me.url}/projects/${p.slug}`, lastModified: new Date("2026-12-26"), priority: 0.8 })),
+  ];
+}

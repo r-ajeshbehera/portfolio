@@ -3,20 +3,32 @@ import { me } from "../data/profile";
 
 export const metadata = {
   metadataBase: new URL(me.url),
-  title: "Rajesh Behera | Java Backend Developer",
+  title: { default: "Rajesh Behera | MCA Student and Java Backend Developer", template: "%s | Rajesh Behera" },
   description: "Rajesh Behera, MCA student in Bhubaneswar building backends in Core Java, JDBC and MySQL. Open to entry-level software engineer roles from June 2027.",
   alternates: { canonical: "/" },
-  openGraph: { title: "Rajesh Behera | Java Backend Developer", description: "Core Java, SQL and MySQL projects. Open to entry-level roles.", url: me.url, type: "profile", images: ["/images/profile.jpg"] },
+  openGraph: { title: "Rajesh Behera | MCA Student and Java Backend Developer", description: "Core Java, SQL and MySQL projects. Open to entry-level roles.", url: me.url, type: "profile", images: ["/images/profile.jpg"] },
 };
 
 export const viewport = { themeColor: "#f6f8fb" };
 
 const ld = {
-  "@context": "https://schema.org", "@type": "Person", name: me.name, jobTitle: "Java Backend Developer",
-  url: me.url, email: `mailto:${me.email}`, image: `${me.url}/images/profile.jpg`,
-  alumniOf: ["Silicon University, Bhubaneswar", "D.A.V. Autonomous College, Titilagarh"],
-  address: { "@type": "PostalAddress", addressLocality: "Bhubaneswar", addressRegion: "Odisha", addressCountry: "IN" },
-  sameAs: [me.linkedin, me.github],
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person", "@id": `${me.url}/#person`, name: me.name,
+      jobTitle: "MCA student",
+      description: "MCA student at Silicon University, Bhubaneswar, building Java backends with Spring Boot, SQL and MySQL. Open to entry-level software engineer roles from June 2027. Founder of RB Digital Studio.",
+      url: me.url, email: `mailto:${me.email}`, image: `${me.url}/images/profile.jpg`,
+      affiliation: { "@type": "CollegeOrUniversity", name: "Silicon University, Bhubaneswar" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "D.A.V. Autonomous College, Titilagarh" },
+      knowsAbout: ["Java", "Object-oriented programming", "SQL", "MySQL", "JDBC", "Spring Boot", "REST APIs"],
+      knowsLanguage: ["English", "Hindi", "Odia"],
+      address: { "@type": "PostalAddress", addressLocality: "Bhubaneswar", addressRegion: "Odisha", addressCountry: "IN" },
+      sameAs: [me.linkedin, me.github],
+    },
+    { "@type": "ProfilePage", "@id": `${me.url}/#profile`, url: me.url, name: "Rajesh Behera", mainEntity: { "@id": `${me.url}/#person` }, inLanguage: "en-IN" },
+    { "@type": "WebSite", "@id": `${me.url}/#website`, url: me.url, name: "Rajesh Behera", publisher: { "@id": `${me.url}/#person` } },
+  ],
 };
 
 export default function RootLayout({ children }) {

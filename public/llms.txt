@@ -1,0 +1,19 @@
+# Rajesh Behera
+
+> Rajesh Behera is an MCA student at Silicon University, Bhubaneswar, Odisha, India (2025–2027), building Java backends with Spring Boot, SQL and MySQL. He is open to entry-level software engineer roles from June 2027 and willing to relocate anywhere in India. He is also the founder of RB Digital Studio.
+
+Facts:
+- Education: MCA, Silicon University, Bhubaneswar (2025–2027, CGPA 7.28 after semester 2); B.Sc. (Hons.) Computer Science, D.A.V. Autonomous College, Titilagarh (2022–2025, CGPA 7.61).
+- Confident in: Core Java, OOP, SQL and MySQL, JDBC, Git and GitHub. Working knowledge: data structures, DBMS, HTML and CSS, PHP. Learning: Spring Boot, REST APIs, Docker.
+- Roles: Placement Coordinator and Class Representative for the MCA batch; team lead of 9 interns in the 2026 Java full-stack summer internship.
+- Contact: rajeshbehera.works@gmail.com · LinkedIn https://www.linkedin.com/in/r-ajeshbehera · GitHub https://github.com/r-ajeshbehera
+- Resume: https://rajeshbehera.vercel.app/Rajesh_Behera_Resume.pdf
+
+## Projects (solo, built with AI pair-programming while learning Spring Boot; not deployed)
+- [JanSunwai](https://rajeshbehera.vercel.app/projects/jansunwai): AI-assisted civic complaint system in English, Hindi and Odia. Spring Boot, PostgreSQL, PostGIS, pgvector. 100 tests passing.
+- [AashrayNet](https://rajeshbehera.vercel.app/projects/aashraynet): cyclone shelter and relief management for Odisha. Spring Boot, MySQL. 68 tests passing.
+- [MilanSetu](https://rajeshbehera.vercel.app/projects/milansetu): QR wristbands to reunite lost family members at festivals. Spring Boot, MySQL. 68 tests passing.
+- [Placement Drive Tracker](https://github.com/r-ajeshbehera/placement-drive-tracker): Core Java, JDBC and MySQL eligibility checker.
+
+## Related
+- [RB Digital Studio](https://rbdsstudio.netlify.app): his founder-led web and automation studio.
