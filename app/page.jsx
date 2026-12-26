@@ -57,6 +57,7 @@ export default function Home() {
         <section className="work" id="work" aria-labelledby="work-h">
           <div className="container">
             <h2 id="work-h">Things I have built</h2>
+            <p className="lead">I build these with AI pair-programming while I learn Spring Boot. Each repo has its tests, Postman collection and docs, and I can walk you through the design.</p>
             <div className="work-grid">
               {featured.map((p) => (
                 <a key={p.title} className="work-card cut" href={p.href}>
@@ -64,13 +65,14 @@ export default function Home() {
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
                   <p className="muted small">{p.stack}</p>
+                  <p className="muted small">{p.status}</p>
                 </a>
               ))}
             </div>
             <ul className="index">
               {more.map((p) => (
                 <li key={p.title}>
-                  <a href={p.href}><span className="index-title">{p.title}</span></a>
+                  {p.href ? <a href={p.href}><span className="index-title">{p.title}</span></a> : <span className="index-title">{p.title}</span>}
                   <span className="index-note">{p.note}</span>
                   <span className="muted small">{p.kind} project</span>
                 </li>
